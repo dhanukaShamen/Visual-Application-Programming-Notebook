@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNDIT1012 – Visual Application Programming | Theory Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --paper: #fffef9;
+    --ink: #1a1208;
+    --accent: #c0392b;
+    --accent2: #2471a3;
+    --accent3: #1e8449;
+    --accent4: #d68910;
+    --rule: #d4c9a8;
+    --code-bg: #1a1208;
+    --code-text: #f8f4e8;
+    --highlight: #fef9c3;
+    --tag-red: #fde8e8;
+    --tag-blue: #e8f4fd;
+    --tag-green: #e8fdf0;
+    --shadow: rgba(26,18,8,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    background-image: repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(212,201,168,0.4) 27px,rgba(212,201,168,0.4) 28px);
+  }
+  .cover {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before { content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.15; }
+  .cover::after { content:'';position:absolute;bottom:-40px;left:40px;width:200px;height:200px;border-radius:50%;background:var(--accent2);opacity:.1; }
+  .cover-inner { max-width:860px;margin:0 auto;position:relative;z-index:1; }
+  .cover-tag { display:inline-block;background:var(--accent);color:white;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:18px; }
+  .cover h1 { font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:10px; }
+  .cover h1 span { color:var(--accent); }
+  .cover-sub { font-size:1rem;opacity:.65;margin-bottom:28px; }
+  .cover-meta { display:flex;gap:24px;flex-wrap:wrap;font-size:.82rem;opacity:.55; }
+  .cover-meta span::before { content:'▸ ';color:var(--accent);opacity:1; }
+  .toc-section { background:var(--paper);border-bottom:2px solid var(--rule);padding:32px 40px; }
+  .toc-inner { max-width:860px;margin:0 auto; }
+  .toc-title { font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid var(--rule); }
+  .toc-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 24px; }
+  .toc-item { display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px dashed var(--rule);transition:color .2s; }
+  .toc-item:hover { color:var(--accent2); }
+  .toc-item .num { font-family:'Source Code Pro',monospace;font-size:.72rem;background:var(--ink);color:#f5f0e8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+  .main { max-width:860px;margin:0 auto;padding:20px 40px 60px; }
+  .chapter { margin-top:48px;background:var(--paper);border-radius:4px;box-shadow:0 2px 12px var(--shadow);overflow:hidden; }
+  .chapter-header { padding:18px 28px;display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--rule); }
+  .chapter-header.red { background:#2c0a06; }
+  .chapter-header.blue { background:#061826; }
+  .chapter-header.green { background:#061a0c; }
+  .chapter-header.orange { background:#1a0d00; }
+  .chapter-header.purple { background:#120618; }
+  .chapter-header.teal { background:#061a18; }
+  .chapter-header.brown { background:#180e06; }
+  .chapter-header.indigo { background:#080a1e; }
+  .chapter-num { font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;opacity:.25;color:white;line-height:1; }
+  .chapter-title-wrap { flex:1; }
+  .chapter-label { font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.5;color:white; }
+  .chapter-title { font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:white;line-height:1.2; }
+  .exam-badge { font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px;color:white;white-space:nowrap; }
+  .badge-hot { background:var(--accent); }
+  .badge-med { background:var(--accent4); }
+  .badge-low { background:#555; }
+  .chapter-body { padding:28px; }
+  .section { margin-bottom:28px; }
+  .section:last-child { margin-bottom:0; }
+  .section-title { font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid var(--rule);display:flex;align-items:center;gap:8px; }
+  .section-title .dot { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+  .dot-red { background:var(--accent); }
+  .dot-blue { background:var(--accent2); }
+  .dot-green { background:var(--accent3); }
+  .dot-orange { background:var(--accent4); }
+  .dot-purple { background:#8e44ad; }
+  p { font-size:.95rem;margin-bottom:10px; }
+  .code-block { background:var(--code-bg);border-radius:6px;overflow:hidden;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.3); }
+  .code-label { background:rgba(255,255,255,.06);padding:6px 16px;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px; }
+  .code-label::before { content:'◉';color:var(--accent); }
+  pre { font-family:'Source Code Pro',monospace;font-size:.82rem;line-height:1.7;color:var(--code-text);padding:16px 20px;overflow-x:auto;white-space:pre; }
+  .kw { color:#e06c75;font-weight:600; }
+  .ty { color:#61afef; }
+  .str { color:#98c379; }
+  .cm { color:#5c6370;font-style:italic; }
+  .num { color:#d19a66; }
+  .fn { color:#e5c07b; }
+  .def-box { background:var(--highlight);border-left:4px solid var(--accent4);border-radius:0 4px 4px 0;padding:14px 18px;margin:12px 0;font-size:.92rem; }
+  .def-box strong { color:var(--accent4); }
+  .card-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0; }
+  .card { background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;border-top:3px solid var(--accent); }
+  .card.blue-top { border-top-color:var(--accent2); }
+  .card.green-top { border-top-color:var(--accent3); }
+  .card.orange-top { border-top-color:var(--accent4); }
+  .card.purple-top { border-top-color:#8e44ad; }
+  .card h4 { font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;color:var(--accent); }
+  .card.blue-top h4 { color:var(--accent2); }
+  .card.green-top h4 { color:var(--accent3); }
+  .card.orange-top h4 { color:var(--accent4); }
+  .card.purple-top h4 { color:#8e44ad; }
+  .card p { font-size:.85rem;margin:0; }
+  .nb-table { width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0; }
+  .nb-table th { background:var(--ink);color:#f5f0e8;padding:8px 14px;text-align:left;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase; }
+  .nb-table td { padding:8px 14px;border-bottom:1px solid var(--rule);vertical-align:top; }
+  .nb-table tr:nth-child(even) td { background:rgba(212,201,168,.15); }
+  .nb-table tr:hover td { background:var(--highlight); }
+  .note { display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:4px;margin:12px 0;font-size:.88rem; }
+  .note-icon { font-size:1.1rem;flex-shrink:0;margin-top:1px; }
+  .note.tip { background:#e8fdf0;border:1px solid #a3e4b5; }
+  .note.warn { background:#fef9c3;border:1px solid #f0d060; }
+  .note.exam { background:#fde8e8;border:1px solid #f0a0a0; }
+  code { font-family:'Source Code Pro',monospace;font-size:.82rem;background:rgba(26,18,8,.08);padding:1px 5px;border-radius:3px;color:var(--accent); }
+  .nb-list { padding-left:0;list-style:none;margin:8px 0; }
+  .nb-list li { padding:4px 0 4px 22px;position:relative;font-size:.92rem;border-bottom:1px dashed rgba(212,201,168,.5); }
+  .nb-list li:last-child { border-bottom:none; }
+  .nb-list li::before { content:'▸';position:absolute;left:4px;color:var(--accent2);font-size:.75rem;top:7px; }
+  .output-box { background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:14px 18px;margin:10px 0;font-family:'Source Code Pro',monospace;font-size:.82rem;color:#7ee787; }
+  .output-label { font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8b949e;margin-bottom:8px; }
+  .divider { height:1px;background:linear-gradient(to right,transparent,var(--rule),transparent);margin:20px 0; }
+  .arch-diagram { background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:20px;margin:14px 0;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Source Code Pro',monospace;font-size:.8rem; }
+  .arch-row { display:flex;gap:8px;justify-content:center; }
+  .arch-box { padding:6px 14px;border-radius:4px;font-weight:600;text-align:center;font-size:.75rem; }
+  .arch-arrow { color:#8b949e;font-size:1.2rem;text-align:center; }
+  @media(max-width:600px) { .main{padding:16px 16px 40px;} .cover{padding:36px 20px 32px;} .toc-section{padding:24px 20px;} .chapter-body{padding:18px;} .card-grid{grid-template-columns:1fr;} }
+  .chapter { animation:fadeUp .5s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-tag">SLIATE – HNDIT Year 1, Semester 1</div>
+    <h1>Visual Application<br><span>Programming</span> Notebook</h1>
+    <div class="cover-sub">HNDIT1012 · C# · Exam-Oriented Theory Notes · Weeks 1–10</div>
+    <div class="cover-meta">
+      <span>8 Chapters</span>
+      <span>All Exam Topics</span>
+      <span>Code Examples Included</span>
+      <span>Lecture Notes Integrated</span>
+    </div>
+  </div>
+</div>
+
+<div class="toc-section">
+  <div class="toc-inner">
+    <div class="toc-title">📋 Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#ch1"><span class="num">1</span> Core Concepts & .NET Framework</a>
+      <a class="toc-item" href="#ch2"><span class="num">2</span> C# Language Basics</a>
+      <a class="toc-item" href="#ch3"><span class="num">3</span> Control Structures & Loops</a>
+      <a class="toc-item" href="#ch4"><span class="num">4</span> GUI Components & Events</a>
+      <a class="toc-item" href="#ch5"><span class="num">5</span> Arrays & Collections</a>
+      <a class="toc-item" href="#ch7"><span class="num">6</span> Strings in C#</a>
+      <a class="toc-item" href="#ch8"><span class="num">7</span> Graphics & Drawing</a>
+      <a class="toc-item" href="#ch6"><span class="num">8</span> File I/O & DataSet</a>
+      <a class="toc-item" href="#ref"><span class="num">★</span> Exam Cheat Sheet</a>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══ CHAPTER 1 ═══ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header red">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter One</div>
+      <div class="chapter-title">Core Concepts & .NET Framework</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Key Definitions</div>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Computer Program</h4>
+          <p>A sequence or set of instructions in a programming language for a computer to execute. Programs are one component of software.</p>
+        </div>
+        <div class="card blue-top">
+          <h4>Programming Language</h4>
+          <p>A formal language used to write programs. Examples: <strong>C#, C++, Java, VB.NET, Python</strong>. Can be imperative or declarative.</p>
+        </div>
+        <div class="card green-top">
+          <h4>Source Code</h4>
+          <p>A program in its human-readable form. Must be translated to machine instructions using a compiler or interpreter. Saved as <code>.cs</code> files in C#.</p>
+        </div>
+        <div class="card orange-top">
+          <h4>EXE File</h4>
+          <p>An executable program you can run in Windows. Contains compiled machine-readable instructions, NOT human-readable source code.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Language Translators: Compiler vs. Interpreter</div>
+      <p>Language translators allow programmers to write instructions in specific programming languages. These instructions are converted into machine code the computer can execute.</p>
+      <table class="nb-table">
+        <thead><tr><th>Feature</th><th>Compiler</th><th>Interpreter</th></tr></thead>
+        <tbody>
+          <tr><td>Translation method</td><td>Translates the <strong>entire</strong> program at once</td><td>Translates <strong>line by line</strong></td></tr>
+          <tr><td>Output file</td><td>Creates a separate EXE/output file</td><td>No separate output file created</td></tr>
+          <tr><td>Execution speed</td><td>Faster after compilation</td><td>Slower (translates each time)</td></tr>
+          <tr><td>Example</td><td>C# uses a compiler</td><td>Python can use an interpreter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>.NET Framework & Architecture</div>
+      <div class="def-box">
+        <strong>Definition:</strong> The .NET Framework is a software development platform created by Microsoft for building and running applications on Windows. It is part of the .NET platform — a collection of technologies for building apps for Windows, Linux, macOS, iOS, Android, and more.
+      </div>
+      <p>The key stages in how .NET code runs:</p>
+
+      <div class="arch-diagram">
+        <div class="arch-row">
+          <div class="arch-box" style="background:#c0392b;color:#fff;">C# Code (.cs)</div>
+          <div class="arch-box" style="background:#2471a3;color:#fff;">F# Code</div>
+          <div class="arch-box" style="background:#1e8449;color:#fff;">VB.NET Code</div>
+        </div>
+        <div class="arch-arrow">↓ Language Compiler ↓</div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:#8e44ad;color:#fff;min-width:260px;">Common Intermediate Language (CIL)</div>
+        </div>
+        <div class="arch-arrow">↓ CLR + JIT Compiler ↓</div>
+        <div class="arch-row">
+          <div class="arch-box" style="background:#d68910;color:#fff;min-width:260px;">Machine Code (runs on CPU)</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>CLR</h4>
+          <p><strong>Common Language Runtime</strong> — The engine that runs .NET programs. Manages memory, handles errors, and executes code via the JIT compiler.</p>
+        </div>
+        <div class="card blue-top">
+          <h4>CIL</h4>
+          <p><strong>Common Intermediate Language</strong> — Language-agnostic bytecode that all .NET languages compile to. Stored in <code>.dll</code> or <code>.exe</code> assemblies.</p>
+        </div>
+        <div class="card green-top">
+          <h4>JIT</h4>
+          <p><strong>Just-In-Time Compiler</strong> — The CLR uses this to convert CIL into native machine code at runtime, specific to the computer's CPU architecture.</p>
+        </div>
+        <div class="card orange-top">
+          <h4>Assembly</h4>
+          <p>Compiled .NET code stored in files with <code>.dll</code> or <code>.exe</code> extension. Contains CIL that the CLR executes.</p>
+        </div>
+      </div>
+      <div class="note exam">
+        <div class="note-icon">⚠️</div>
+        <div><strong>Exam Tip:</strong> CIL is the intermediate language all .NET languages compile to. The CLR then uses the JIT compiler to turn CIL into machine code for the specific hardware. This is why multiple languages (C#, F#, VB.NET) can run on the same platform.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>IDE – Visual Studio 2022</div>
+      <div class="def-box">
+        <strong>IDE (Integrated Development Environment):</strong> Software that combines common developer tools into a single GUI for building applications. Visual Studio is the IDE used for C# development — it includes a compiler, code editor, debugger, and graphical form designer.
+      </div>
+      <table class="nb-table">
+        <thead><tr><th>VS Window</th><th>Location</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Solution Explorer</strong></td><td>Top right</td><td>View, navigate, and manage your code files. Groups files into solutions and projects.</td></tr>
+          <tr><td><strong>Editor Window</strong></td><td>Centre</td><td>Where you write code or design a user interface (forms with buttons, text boxes, etc.).</td></tr>
+          <tr><td><strong>Output Window</strong></td><td>Bottom centre</td><td>Where VS sends debugging messages, compiler warnings, error messages, and build status.</td></tr>
+          <tr><td><strong>Toolbox</strong></td><td>Left panel</td><td>Drag-and-drop controls (Button, Label, TextBox, etc.) onto your form design.</td></tr>
+          <tr><td><strong>Properties Window</strong></td><td>Bottom right</td><td>View and set properties of selected controls. Access events by clicking the lightning bolt icon.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Creating a Windows Forms project:</strong></p>
+      <ul class="nb-list">
+        <li>Open Visual Studio → <strong>Create a new project</strong></li>
+        <li>Choose template: <strong>Windows Forms App (.NET Framework)</strong> with C#</li>
+        <li>Enter a project name → Click <strong>Create</strong></li>
+        <li>A form opens — drag controls from the Toolbox onto the form</li>
+        <li>Set control properties in the <strong>Properties Window</strong> (name, text, colour)</li>
+        <li>Double-click a button to open the code editor and write event handlers</li>
+        <li>Press <strong>Start (F5)</strong> to run and test the application</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>True / False – Common Exam Questions</div>
+      <table class="nb-table">
+        <thead><tr><th>Statement</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td>C# source code files end with the <code>.cs</code> extension</td><td>✅ <strong>True</strong></td></tr>
+          <tr><td>In C# you must declare a variable before using it</td><td>✅ <strong>True</strong></td></tr>
+          <tr><td>You can declare multiple variables of different data types in one line</td><td>❌ <strong>False</strong></td></tr>
+          <tr><td>EXE file contains human-readable source code</td><td>❌ <strong>False</strong></td></tr>
+          <tr><td><code>//</code> is used to begin a multi-line comment</td><td>❌ <strong>False</strong> (single-line only)</td></tr>
+          <tr><td>The CLR runs .NET programs and manages memory</td><td>✅ <strong>True</strong></td></tr>
+          <tr><td>All .NET languages compile to CIL before running</td><td>✅ <strong>True</strong></td></tr>
+          <tr><td>The JIT compiler converts CIL into machine code at runtime</td><td>✅ <strong>True</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 2 ═══ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header blue">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Two</div>
+      <div class="chapter-title">C# Language Basics</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Comments in C#</div>
+      <div class="def-box">
+        <strong>Comment:</strong> Text in the code that is NOT executed. Used to explain code to other programmers. Comments make code easier to understand and maintain.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Two Types of Comments</div>
+        <pre><span class="cm">// This is a SINGLE-LINE comment (starts with //)</span>
+
+<span class="cm">/* This is a MULTI-LINE comment
+   It can span across multiple lines.
+   Starts with /* and ends with */</span>
+
+<span class="ty">int</span> age = <span class="num">20</span>; <span class="cm">// Inline single-line comment after code</span></pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Variables & Data Types</div>
+      <div class="def-box">
+        <strong>Variable:</strong> A named storage location in memory that holds a value which can change during the program. Syntax: <code>type variableName = value;</code>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Variable Declaration Examples</div>
+        <pre><span class="ty">int</span>     myNum        = <span class="num">5</span>;
+<span class="ty">double</span>  myDoubleNum  = <span class="num">5.99</span>;
+<span class="ty">char</span>    myLetter     = <span class="str">'D'</span>;
+<span class="ty">bool</span>    myBool       = <span class="kw">true</span>;
+<span class="ty">string</span>  myText       = <span class="str">"Hello"</span>;
+
+<span class="cm">// Declare multiple of the SAME type in one line:</span>
+<span class="ty">int</span> x = <span class="num">5</span>, y = <span class="num">6</span>, z = <span class="num">50</span>;</pre>
+      </div>
+      <table class="nb-table">
+        <thead><tr><th>C# Keyword</th><th>.NET Type</th><th>What it Stores</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>bool</code></td><td>System.Boolean</td><td>True or False</td><td><code>bool isActive = true;</code></td></tr>
+          <tr><td><code>byte</code></td><td>System.Byte</td><td>Whole number 0–255</td><td><code>byte b = 200;</code></td></tr>
+          <tr><td><code>char</code></td><td>System.Char</td><td>Single character</td><td><code>char g = 'A';</code></td></tr>
+          <tr><td><code>decimal</code></td><td>System.Decimal</td><td>High-precision decimal</td><td><code>decimal sal = 50000.00m;</code></td></tr>
+          <tr><td><code>double</code></td><td>System.Double</td><td>Decimal number (large)</td><td><code>double p = 9.99;</code></td></tr>
+          <tr><td><code>float</code></td><td>System.Single</td><td>Decimal number (smaller)</td><td><code>float t = 36.5f;</code></td></tr>
+          <tr><td><code>int</code></td><td>System.Int32</td><td>Whole number (no decimal)</td><td><code>int age = 25;</code></td></tr>
+          <tr><td><code>long</code></td><td>System.Int64</td><td>Very large whole number</td><td><code>long n = 9999999999;</code></td></tr>
+          <tr><td><code>short</code></td><td>System.Int16</td><td>Small whole number</td><td><code>short s = 32000;</code></td></tr>
+          <tr><td><code>string</code></td><td>System.String</td><td>Text (collection of chars)</td><td><code>string nm = "Kasun";</code></td></tr>
+          <tr><td><code>uint</code></td><td>System.UInt32</td><td>Unsigned integer</td><td><code>uint u = 500;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>Naming Rules (Identifiers)</div>
+      <ul class="nb-list">
+        <li>Names can contain <strong>letters, digits, and the underscore character</strong> (<code>_</code>)</li>
+        <li>Names <strong>must begin with a letter</strong> (not a digit)</li>
+        <li>Use <strong>camelCase</strong>: first word lowercase, next words capitalised (e.g., <code>studentName</code>)</li>
+        <li>Names <strong>cannot contain whitespace</strong> — use <code>studentName</code>, not <code>student name</code></li>
+        <li>Names are <strong>case-sensitive</strong> — <code>Age</code> and <code>age</code> are different variables</li>
+        <li><strong>Reserved C# keywords</strong> cannot be used as names (e.g., <code>int</code>, <code>string</code>, <code>double</code>)</li>
+        <li>Use <strong>meaningful, descriptive names</strong> (e.g., <code>totalVolume</code>, not just <code>x</code>)</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Escape Sequences & Verbatim Strings</div>
+      <table class="nb-table">
+        <thead><tr><th>Escape Sequence</th><th>Represents</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>\n</code></td><td>New line</td><td><code>"Hello\nWorld"</code></td></tr>
+          <tr><td><code>\t</code></td><td>Horizontal tab</td><td><code>"Name\tAge"</code></td></tr>
+          <tr><td><code>\"</code></td><td>Double quotation mark</td><td><code>"He said \"Hi\""</code></td></tr>
+          <tr><td><code>\\</code></td><td>Backslash character</td><td><code>"C:\\Users"</code></td></tr>
+          <tr><td><code>\r</code></td><td>Carriage return</td><td><code>"line\r"</code></td></tr>
+          <tr><td><code>\a</code></td><td>Bell alert sound</td><td><code>"\a"</code></td></tr>
+          <tr><td><code>\b</code></td><td>Backspace</td><td><code>"back\bspace"</code></td></tr>
+          <tr><td><code>\'</code></td><td>Single quotation mark</td><td><code>'\''</code></td></tr>
+        </tbody>
+      </table>
+      <div class="def-box">
+        <strong>Verbatim String (@):</strong> A string prefixed with <code>@</code> that treats backslashes literally — very useful for file paths.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Verbatim String Examples</div>
+        <pre><span class="cm">// Without @: need double backslash</span>
+<span class="ty">string</span> path1 = <span class="str">"C:\\Users\\Kasun\\file.txt"</span>;
+
+<span class="cm">// With @: write path naturally</span>
+<span class="ty">string</span> path2 = <span class="str">@"C:\Users\Kasun\file.txt"</span>;
+
+<span class="cm">// Also works for email strings:</span>
+<span class="ty">string</span> email = <span class="str">@"test@test.com"</span>;</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Arithmetic Operators</div>
+      <table class="nb-table">
+        <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td><code>+</code></td><td>Addition</td><td><code>5 + 3</code></td><td>8</td></tr>
+          <tr><td><code>-</code></td><td>Subtraction</td><td><code>5 - 3</code></td><td>2</td></tr>
+          <tr><td><code>*</code></td><td>Multiplication</td><td><code>5 * 3</code></td><td>15</td></tr>
+          <tr><td><code>/</code></td><td>Division</td><td><code>5 / 2</code></td><td>2 (integer!)</td></tr>
+          <tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>5 % 2</code></td><td>1</td></tr>
+          <tr><td><code>++</code></td><td>Increment (add 1)</td><td><code>x++</code></td><td>x = x + 1</td></tr>
+          <tr><td><code>--</code></td><td>Decrement (subtract 1)</td><td><code>x--</code></td><td>x = x - 1</td></tr>
+        </tbody>
+      </table>
+      <div class="note warn">
+        <div class="note-icon">⚠️</div>
+        <div><strong>Integer Division Trap!</strong> When dividing two integers, C# gives an integer result (truncated): <code>3/4 = 0</code>, <code>4/4 = 1</code>, <code>5/4 = 1</code>. To get a decimal, use <code>3.0/4</code> or cast to double.</div>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Pre/Post Increment (Tricky Exam Topic)</div>
+        <pre><span class="ty">int</span> num = <span class="num">1</span>;
+Console.<span class="fn">WriteLine</span>(num);    <span class="cm">// Output: 1</span>
+Console.<span class="fn">WriteLine</span>(++num);  <span class="cm">// Output: 2  (add 1 FIRST, then print)</span>
+Console.<span class="fn">WriteLine</span>(num++);  <span class="cm">// Output: 2  (print FIRST, then add 1)</span>
+Console.<span class="fn">WriteLine</span>(num);    <span class="cm">// Output: 3</span></pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Assignment & Comparison Operators</div>
+      <div class="card-grid">
+        <div class="card blue-top">
+          <h4>Assignment</h4>
+          <p><code>=</code> &nbsp;x = 5<br><code>+=</code> &nbsp;x = x + 3<br><code>-=</code> &nbsp;x = x - 3<br><code>*=</code> &nbsp;x = x * 3<br><code>/=</code> &nbsp;x = x / 3<br><code>%=</code> &nbsp;x = x % 3</p>
+        </div>
+        <div class="card green-top">
+          <h4>Comparison</h4>
+          <p><code>==</code> Equal to<br><code>!=</code> Not equal<br><code>&gt;</code> Greater than<br><code>&lt;</code> Less than<br><code>&gt;=</code> Greater or equal<br><code>&lt;=</code> Less or equal</p>
+        </div>
+        <div class="card">
+          <h4>Logical</h4>
+          <p><code>&amp;&amp;</code> AND – both must be true<br><code>||</code> OR – one must be true<br><code>!</code> NOT – reverses the result</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Bitwise Operators</div>
+      <p>Bitwise operators work on individual bits of integer values:</p>
+      <table class="nb-table">
+        <thead><tr><th>Operator</th><th>Name</th><th>Description</th><th>Example (A=60, B=13)</th></tr></thead>
+        <tbody>
+          <tr><td><code>&amp;</code></td><td>Binary AND</td><td>Copies a bit only if it exists in <strong>both</strong> operands</td><td>(A &amp; B) = 12 → <code>0000 1100</code></td></tr>
+          <tr><td><code>|</code></td><td>Binary OR</td><td>Copies a bit if it exists in <strong>either</strong> operand</td><td>(A | B) = 61 → <code>0011 1101</code></td></tr>
+          <tr><td><code>^</code></td><td>Binary XOR</td><td>Copies bit if set in one operand but <strong>not both</strong></td><td>(A ^ B) = 49 → <code>0011 0001</code></td></tr>
+          <tr><td><code>~</code></td><td>Complement</td><td>Flips all bits (unary operator)</td><td>(~A) = -61</td></tr>
+          <tr><td><code>&lt;&lt;</code></td><td>Left Shift</td><td>Moves bits left by specified amount</td><td>A &lt;&lt; 2 = 240</td></tr>
+          <tr><td><code>&gt;&gt;</code></td><td>Right Shift</td><td>Moves bits right by specified amount</td><td>A &gt;&gt; 2 = 15</td></tr>
+        </tbody>
+      </table>
+      <div class="note tip">
+        <div class="note-icon">💡</div>
+        <div>Binary: A = 60 = <code>0011 1100</code>, B = 13 = <code>0000 1101</code>. The AND truth table: both bits must be 1 to give 1. OR: at least one bit must be 1. XOR: bits must differ.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-purple"></span>Operator Precedence (High → Low)</div>
+      <table class="nb-table">
+        <thead><tr><th>Category</th><th>Operators</th><th>Associativity</th></tr></thead>
+        <tbody>
+          <tr><td>Postfix</td><td><code>() [] -> . ++ --</code></td><td>Left to right</td></tr>
+          <tr><td>Unary</td><td><code>+ - ! ~ ++ -- (type)* &amp; sizeof</code></td><td>Right to left</td></tr>
+          <tr><td>Multiplicative</td><td><code>* / %</code></td><td>Left to right</td></tr>
+          <tr><td>Additive</td><td><code>+ -</code></td><td>Left to right</td></tr>
+          <tr><td>Shift</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Left to right</td></tr>
+          <tr><td>Relational</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>Left to right</td></tr>
+          <tr><td>Equality</td><td><code>== !=</code></td><td>Left to right</td></tr>
+          <tr><td>Bitwise AND</td><td><code>&amp;</code></td><td>Left to right</td></tr>
+          <tr><td>Bitwise XOR</td><td><code>^</code></td><td>Left to right</td></tr>
+          <tr><td>Bitwise OR</td><td><code>|</code></td><td>Left to right</td></tr>
+          <tr><td>Logical AND</td><td><code>&amp;&amp;</code></td><td>Left to right</td></tr>
+          <tr><td>Logical OR</td><td><code>||</code></td><td>Left to right</td></tr>
+          <tr><td>Conditional</td><td><code>?:</code></td><td>Right to left</td></tr>
+          <tr><td>Assignment</td><td><code>= += -= *= /= %= &gt;&gt;= &lt;&lt;= &amp;= ^= |=</code></td><td>Right to left</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Int32.Parse, ToString & String Concatenation</div>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Int32.Parse()</h4>
+          <p>Converts a <strong>string to an integer</strong>. TextBox values are strings — parse before arithmetic.</p>
+        </div>
+        <div class="card blue-top">
+          <h4>ToString()</h4>
+          <p>Converts any value to a <strong>string</strong> for display in TextBoxes and Labels.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Parse and ToString</div>
+        <pre><span class="cm">// TextBox gives string — convert to int for math</span>
+<span class="ty">int</span> num1 = Int32.<span class="fn">Parse</span>(txtNum1.Text);
+<span class="ty">int</span> num2 = Int32.<span class="fn">Parse</span>(txtNum2.Text);
+<span class="ty">int</span> result = num1 + num2;
+txtResult.Text = result.<span class="fn">ToString</span>();
+
+<span class="cm">// One-line shortcut:</span>
+txtResult.Text = (Int32.<span class="fn">Parse</span>(txtNum1.Text) + Int32.<span class="fn">Parse</span>(txtNum2.Text)).<span class="fn">ToString</span>();</pre>
+      </div>
+      <div class="note exam">
+        <div class="note-icon">⚠️</div>
+        <div><strong>Addition vs Concatenation!</strong> When both operands are strings, <code>+</code> concatenates (joins): "12" + "6" = "126" (NOT 18). TextBox values are always strings — always use <code>Int32.Parse()</code> before arithmetic. Exam favourite question!</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 3 ═══ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header green">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Three</div>
+      <div class="chapter-title">Control Structures & Loops</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>Three Types of Control Structures</div>
+      <div class="card-grid">
+        <div class="card"><h4>1. Sequential</h4><p>Code runs <strong>line by line, top to bottom</strong> in order. The most basic structure.</p></div>
+        <div class="card blue-top"><h4>2. Selection (if/switch)</h4><p>Code runs <strong>only if a condition is true</strong>. Chooses between different paths.</p></div>
+        <div class="card green-top"><h4>3. Repetition (Loops)</h4><p>Code runs <strong>again and again</strong> while a condition is true. (for, while, do-while)</p></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>if / else if / else</div>
+      <div class="code-block">
+        <div class="code-label">C# – if/else Syntax & Example</div>
+        <pre><span class="kw">if</span> (condition1) {
+    <span class="cm">// runs if condition1 is TRUE</span>
+} <span class="kw">else if</span> (condition2) {
+    <span class="cm">// runs if condition2 is TRUE</span>
+} <span class="kw">else</span> {
+    <span class="cm">// runs if ALL conditions are FALSE</span>
+}
+
+<span class="cm">// Example:</span>
+<span class="ty">int</span> time = <span class="num">22</span>;
+<span class="kw">if</span> (time &lt; <span class="num">10</span>) {
+    Console.<span class="fn">WriteLine</span>(<span class="str">"Good morning."</span>);
+} <span class="kw">else if</span> (time &lt; <span class="num">20</span>) {
+    Console.<span class="fn">WriteLine</span>(<span class="str">"Good day."</span>);
+} <span class="kw">else</span> {
+    Console.<span class="fn">WriteLine</span>(<span class="str">"Good evening."</span>); <span class="cm">// ← runs (time=22)</span>
+}</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>switch Statement</div>
+      <div class="code-block">
+        <div class="code-label">C# – switch Syntax</div>
+        <pre><span class="kw">switch</span> (variable) {
+    <span class="kw">case</span> <span class="num">1</span>:
+        Console.<span class="fn">WriteLine</span>(<span class="str">"One"</span>);
+        <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">2</span>:
+        Console.<span class="fn">WriteLine</span>(<span class="str">"Two"</span>);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        Console.<span class="fn">WriteLine</span>(<span class="str">"Other"</span>);
+        <span class="kw">break</span>;
+}</pre>
+      </div>
+      <div class="note warn">
+        <div class="note-icon">⚠️</div>
+        <div><strong>switch Limitation:</strong> switch can only check for <strong>exact values</strong> (equality). It CANNOT check ranges like <code>x > 10 &amp;&amp; x &lt; 20</code>. For ranges, use if-else instead.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Loops</div>
+
+      <p><strong>for loop</strong> – Use when you know exactly how many times to repeat.</p>
+      <div class="code-block">
+        <div class="code-label">C# – for Loop Structure</div>
+        <pre><span class="cm">// for (initializer; condition; iterator)</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+    Console.<span class="fn">WriteLine</span>(i);   <span class="cm">// Prints: 0, 1, 2, 3, 4</span>
+}
+<span class="cm">// Infinite loop (all three parts are optional):</span>
+<span class="kw">for</span> ( ; ; ) { <span class="cm">/* runs forever */</span> }</pre>
+      </div>
+
+      <p><strong>while loop</strong> – Checks condition BEFORE running. May run zero times.</p>
+      <div class="code-block">
+        <div class="code-label">C# – while Loop</div>
+        <pre><span class="ty">int</span> n = <span class="num">0</span>;
+<span class="kw">while</span> (n &lt; <span class="num">5</span>) {
+    n++;
+    Console.<span class="fn">WriteLine</span>(n.<span class="fn">ToString</span>());
+}
+<span class="cm">// Output: 1, 2, 3, 4, 5</span></pre>
+      </div>
+
+      <p><strong>do-while loop</strong> – Runs body AT LEAST ONCE, then checks condition.</p>
+      <div class="code-block">
+        <div class="code-label">C# – do-while Loop</div>
+        <pre><span class="ty">int</span> counter = <span class="num">1</span>;
+<span class="kw">do</span> {
+    Console.<span class="fn">WriteLine</span>(<span class="str">"Count: "</span> + counter);
+    counter++;
+} <span class="kw">while</span> (counter &lt;= <span class="num">3</span>);
+<span class="cm">// Output: Count: 1, Count: 2, Count: 3</span></pre>
+      </div>
+
+      <table class="nb-table">
+        <thead><tr><th>Feature</th><th>for</th><th>while</th><th>do-while</th></tr></thead>
+        <tbody>
+          <tr><td>When to use</td><td>Known count</td><td>Unknown count</td><td>Must run at least once</td></tr>
+          <tr><td>Condition checked</td><td>Before each iteration</td><td>Before loop body</td><td>After loop body</td></tr>
+          <tr><td>Minimum executions</td><td>0 times</td><td>0 times</td><td>1 time (always)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>break, continue & foreach</div>
+      <div class="code-block">
+        <div class="code-label">C# – break Statement</div>
+        <pre><span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">100</span>; i++) {
+    <span class="kw">if</span> (i == <span class="num">5</span>) { <span class="kw">break</span>; } <span class="cm">// Stop loop when i reaches 5</span>
+    Console.<span class="fn">WriteLine</span>(i);
+}
+<span class="cm">// Output: 1, 2, 3, 4  (stops before printing 5)</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – foreach Loop (simpler array loop)</div>
+        <pre><span class="ty">string</span>[] cars = { <span class="str">"Volvo"</span>, <span class="str">"BMW"</span>, <span class="str">"Toyota"</span> };
+
+<span class="kw">foreach</span> (<span class="ty">string</span> car <span class="kw">in</span> cars) {
+    Console.<span class="fn">WriteLine</span>(car);
+}
+<span class="cm">// Output: Volvo, BMW, Toyota (each on new line)</span></pre>
+      </div>
+      <div class="note tip">
+        <div class="note-icon">💡</div>
+        <div><strong>break vs continue:</strong> <code>break</code> exits the loop entirely. <code>continue</code> skips only the current iteration and moves to the next one. You can also exit loops using <code>goto</code>, <code>return</code>, or <code>throw</code>.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Ternary Operator (Short-hand if-else)</div>
+      <div class="def-box">
+        <strong>Syntax:</strong> <code>variable = (condition) ? valueIfTrue : valueIfFalse;</code><br>
+        Three parts → called "ternary". Replaces simple if-else in one line.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Ternary Operator Example</div>
+        <pre><span class="ty">int</span> time = <span class="num">20</span>;
+<span class="ty">string</span> result = (time &lt; <span class="num">18</span>) ? <span class="str">"Good day."</span> : <span class="str">"Good evening."</span>;
+Console.<span class="fn">WriteLine</span>(result); <span class="cm">// Output: "Good evening." (time=20 ≮ 18)</span></pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Trace the Output (Exam Practice)</div>
+      <div class="code-block">
+        <div class="code-label">Example – for loop with break (tricky)</div>
+        <pre><span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">12</span>; i = i + <span class="num">2</span>) {
+    <span class="kw">if</span> (i == <span class="num">8</span>) { <span class="kw">break</span>; }
+    Console.<span class="fn">WriteLine</span>(i);
+}</pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        1<br>3<br>5<br>7<br>9<br>11
+      </div>
+      <div class="note warn">
+        <div class="note-icon">💡</div>
+        <div><strong>Key insight:</strong> i goes 1→3→5→7→9→11. Since i increments by 2, it <em>skips over</em> 8 entirely, so the <code>break</code> is never triggered. All values print.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 4 ═══ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header orange">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Four</div>
+      <div class="chapter-title">GUI Components & Events</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Common GUI Components (Controls)</div>
+      <table class="nb-table">
+        <thead><tr><th>Component</th><th>Purpose</th><th>Name Prefix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Label</strong></td><td>Display static (fixed) text; not changed at runtime</td><td><code>lbl</code></td></tr>
+          <tr><td><strong>TextBox</strong></td><td>User enters/edits text; accepts multiple lines if configured</td><td><code>txt</code></td></tr>
+          <tr><td><strong>Button</strong></td><td>User clicks to trigger an action (click event); can be activated by Enter key</td><td><code>btn</code></td></tr>
+          <tr><td><strong>RadioButton</strong></td><td>Select ONE option from a group (mutually exclusive)</td><td><code>rdb</code></td></tr>
+          <tr><td><strong>CheckBox</strong></td><td>Select MULTIPLE options independently (each is on/off)</td><td><code>chk</code></td></tr>
+          <tr><td><strong>ComboBox</strong></td><td>Drop-down list to select one item</td><td><code>cmb</code></td></tr>
+          <tr><td><strong>ListBox</strong></td><td>List of items; can select one or many</td><td><code>lst</code></td></tr>
+          <tr><td><strong>GroupBox</strong></td><td>Groups related controls visually so only ONE radio button can be selected</td><td><code>grp</code></td></tr>
+          <tr><td><strong>PictureBox</strong></td><td>Display an image</td><td><code>pic</code></td></tr>
+          <tr><td><strong>Timer</strong></td><td>Triggers actions at set intervals (milliseconds) while Enabled = true</td><td><code>tmr</code></td></tr>
+          <tr><td><strong>DateTimePicker</strong></td><td>Select a date from a calendar</td><td><code>dtp</code></td></tr>
+          <tr><td><strong>DataGridView</strong></td><td>Display tabular data (like a spreadsheet). Binds to DataTable via DataSource.</td><td><code>dgv</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Events in C#</div>
+      <div class="def-box">
+        <strong>Event:</strong> An action or occurrence detected by the program — usually caused by the user (click, keypress, mouse move). When an event occurs, C# runs a specific method called an <strong>event handler</strong>. Example: when a user clicks a button, the form raises a Click event and calls the handler procedure.
+      </div>
+
+      <p><strong>1. Mouse Events</strong></p>
+      <table class="nb-table">
+        <thead><tr><th>Event</th><th>When it Fires</th></tr></thead>
+        <tbody>
+          <tr><td><code>Click</code></td><td>When mouse button is released on the control (before MouseUp)</td></tr>
+          <tr><td><code>MouseClick</code></td><td>When user clicks the control with the mouse</td></tr>
+          <tr><td><code>DoubleClick</code></td><td>When control is double-clicked</td></tr>
+          <tr><td><code>MouseDown</code></td><td>When mouse button is pressed down on the control</td></tr>
+          <tr><td><code>MouseUp</code></td><td>When mouse button is released on the control</td></tr>
+          <tr><td><code>MouseMove</code></td><td>When mouse pointer moves while over the control</td></tr>
+          <tr><td><code>MouseEnter</code></td><td>When mouse pointer enters the control boundary</td></tr>
+          <tr><td><code>MouseWheel</code></td><td>When user rotates the mouse wheel while control has focus</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>MouseEventArgs Class</div>
+      <div class="def-box">
+        <strong>MouseEventArgs:</strong> Provides data for MouseUp, MouseDown, and MouseMove events. The <code>e</code> parameter in mouse event handlers. Specifies which button was pressed, how many times, and the coordinates of the mouse.
+      </div>
+      <table class="nb-table">
+        <thead><tr><th>Property</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>e.Button</code></td><td>Gets which mouse button was pressed (Left, Right, Middle)</td></tr>
+          <tr><td><code>e.Clicks</code></td><td>Gets the number of times the button was pressed and released</td></tr>
+          <tr><td><code>e.X</code></td><td>Gets the x-coordinate of the mouse during the event</td></tr>
+          <tr><td><code>e.Y</code></td><td>Gets the y-coordinate of the mouse during the event</td></tr>
+          <tr><td><code>e.Location</code></td><td>Gets the location of the mouse as a Point object</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block">
+        <div class="code-label">C# – MouseClick (Left/Right Detection) & MouseMove (Coordinates)</div>
+        <pre><span class="kw">private void</span> Form1_MouseClick(<span class="ty">object</span> sender, MouseEventArgs e)
+{
+    <span class="kw">if</span> (e.Button == MouseButtons.Left)
+        MessageBox.<span class="fn">Show</span>(<span class="str">"You clicked Left mouse button"</span>);
+    <span class="kw">else if</span> (e.Button == MouseButtons.Right)
+        MessageBox.<span class="fn">Show</span>(<span class="str">"You clicked Right mouse button"</span>);
+}
+
+<span class="kw">private void</span> Form1_MouseMove(<span class="ty">object</span> sender, MouseEventArgs e)
+{
+    <span class="cm">// Display current mouse coordinates on a label</span>
+    mousePos.Text = String.<span class="fn">Format</span>(<span class="str">"({0}, {1})"</span>, e.X, e.Y);
+}</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>Keyboard Events & Argument Classes</div>
+      <table class="nb-table">
+        <thead><tr><th>Event</th><th>When it Fires</th><th>Args Class</th></tr></thead>
+        <tbody>
+          <tr><td><code>KeyDown</code></td><td>When user presses a physical key (fires once)</td><td><code>KeyEventArgs</code></td></tr>
+          <tr><td><code>KeyPress</code></td><td>When key press produces a character (can fire multiple times if held)</td><td><code>KeyPressEventArgs</code></td></tr>
+          <tr><td><code>KeyUp</code></td><td>When user releases a key (fires once)</td><td><code>KeyEventArgs</code></td></tr>
+        </tbody>
+      </table>
+      <div class="card-grid">
+        <div class="card blue-top">
+          <h4>KeyEventArgs</h4>
+          <p>For KeyDown/KeyUp. Specifies the key pressed and whether modifier keys (CTRL, ALT, SHIFT) were pressed at the same time.</p>
+        </div>
+        <div class="card green-top">
+          <h4>KeyPressEventArgs</h4>
+          <p>For KeyPress. Specifies the <strong>character</strong> composed when the user presses a key. Property: <code>e.KeyChar</code> (e.g., SHIFT+K → 'K').</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – KeyPress Event (Replace every typed char with *)</div>
+        <pre><span class="kw">private void</span> textBox1_KeyPress(<span class="ty">object</span> sender, KeyPressEventArgs e)
+{
+    <span class="cm">// Replace every character typed with '*' (password masking)</span>
+    e.KeyChar = <span class="str">'*'</span>;
+}
+<span class="cm">// e.KeyChar = the actual character the user pressed</span></pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Windows Form Events & Timer</div>
+      <div class="card-grid">
+        <div class="card"><h4>Form Load</h4><p>Fires when the form first opens. Use to initialise values.</p></div>
+        <div class="card blue-top"><h4>Form Close</h4><p>Fires when the form is closed by the user.</p></div>
+        <div class="card green-top"><h4>Form Shown</h4><p>Fires when the form is first displayed on screen.</p></div>
+        <div class="card orange-top"><h4>Timer Tick</h4><p>Fires repeatedly at a set <strong>Interval</strong> (milliseconds) while <strong>Enabled = true</strong>. Default interval = 100ms.</p></div>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Timer Tick (Blinking Label)</div>
+        <pre><span class="cm">// Properties Window: Enabled = true, Interval = 300</span>
+<span class="kw">private void</span> timer1_Tick(<span class="ty">object</span> sender, EventArgs e)
+{
+    <span class="cm">// Toggle visibility every 300ms → blinking effect</span>
+    lblDanger.Visible = !lblDanger.Visible;
+}
+<span class="cm">// ! means NOT: if Visible=true → becomes false, and vice versa</span></pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Common Button Code Patterns</div>
+      <div class="code-block">
+        <div class="code-label">C# – Login Button</div>
+        <pre><span class="kw">private void</span> btnLogin_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    <span class="kw">if</span> (txtUsername.Text == <span class="str">"admin"</span> &amp;&amp; txtPassword.Text == <span class="str">"123"</span>)
+        MessageBox.<span class="fn">Show</span>(<span class="str">"Valid User – Permitted"</span>);
+    <span class="kw">else</span>
+        MessageBox.<span class="fn">Show</span>(<span class="str">"Invalid Username or Password"</span>);
+}</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Clear & Exit Buttons</div>
+        <pre><span class="kw">private void</span> btnClear_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    txtName.Text = <span class="str">""</span>;
+    txtMain.<span class="fn">Clear</span>();              <span class="cm">// Alternative method</span>
+    cmbCity.SelectedIndex = -<span class="num">1</span>;   <span class="cm">// Reset ComboBox</span>
+    lstCourse.<span class="fn">ClearSelected</span>();   <span class="cm">// Deselect ListBox</span>
+    rdbMale.Checked = <span class="kw">false</span>;
+}
+
+<span class="kw">private void</span> btnExit_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    Application.<span class="fn">Exit</span>();   <span class="cm">// Close entire application</span>
+    <span class="cm">// OR: this.Close();   // Close just this form</span>
+}</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – BMI Calculator Button</div>
+        <pre><span class="kw">private void</span> btnCalculate_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    <span class="ty">double</span> weight = <span class="ty">double</span>.<span class="fn">Parse</span>(txtWeight.Text);
+    <span class="ty">double</span> height = <span class="ty">double</span>.<span class="fn">Parse</span>(txtHeight.Text);
+    <span class="ty">double</span> bmi = weight / (height * height); <span class="cm">// BMI = kg / m²</span>
+    txtBMI.Text = bmi.<span class="fn">ToString</span>(<span class="str">"F2"</span>);
+
+    <span class="kw">if</span>      (bmi &lt; <span class="num">18.5</span>)                  { txtStatus.Text = <span class="str">"Under Weight"</span>;    txtIndicator.BackColor = Color.Red; }
+    <span class="kw">else if</span> (bmi &gt;= <span class="num">18.5</span> &amp;&amp; bmi &lt; <span class="num">25</span>)  { txtStatus.Text = <span class="str">"Normal"</span>;           txtIndicator.BackColor = Color.Blue; }
+    <span class="kw">else if</span> (bmi &gt;= <span class="num">25</span>  &amp;&amp; bmi &lt; <span class="num">30</span>)  { txtStatus.Text = <span class="str">"Obesity Class I"</span>;  txtIndicator.BackColor = Color.Orange; }
+    <span class="kw">else if</span> (bmi &gt;= <span class="num">30</span>  &amp;&amp; bmi &lt; <span class="num">40</span>)  { txtStatus.Text = <span class="str">"Obesity Class II"</span>; txtIndicator.BackColor = Color.Pink; }
+    <span class="kw">else</span>                                   { txtStatus.Text = <span class="str">"Obesity Class III"</span>; txtIndicator.BackColor = Color.Brown; }
+}</pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 5 ═══ -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header purple">
+    <div class="chapter-num">05</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Five</div>
+      <div class="chapter-title">Arrays & Collections</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>What is an Array?</div>
+      <div class="def-box">
+        <strong>Array:</strong> A variable that stores <strong>multiple values of the same type</strong> in a single variable, in an ordered list. Each value has an <strong>index starting from 0</strong>. Declared using square brackets <code>[]</code>.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Array Basics</div>
+        <pre><span class="cm">// Declare an empty array</span>
+<span class="ty">string</span>[] cars;
+<span class="ty">int</span>[] marks;
+
+<span class="cm">// Declare and initialise with values</span>
+<span class="ty">string</span>[] fruits = { <span class="str">"Apple"</span>, <span class="str">"Banana"</span>, <span class="str">"Cherry"</span>, <span class="str">"Mango"</span> };
+<span class="cm">//                    [0]        [1]         [2]       [3]</span>
+
+<span class="cm">// Access elements by index (starts at 0)</span>
+Console.<span class="fn">WriteLine</span>(fruits[<span class="num">0</span>]);    <span class="cm">// Output: Apple</span>
+Console.<span class="fn">WriteLine</span>(fruits[<span class="num">2</span>]);    <span class="cm">// Output: Cherry</span>
+
+<span class="cm">// Get array length</span>
+<span class="ty">int</span> x = fruits.Length;           <span class="cm">// x = 4</span>
+
+<span class="cm">// Replace an element</span>
+fruits[<span class="num">1</span>] = <span class="str">"Grapes"</span>;
+
+<span class="cm">// Loop through all elements</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">0</span>; i &lt; fruits.Length; i++) {
+    Console.<span class="fn">Write</span>(fruits[i] + <span class="str">"\t"</span>);
+}</pre>
+      </div>
+      <div class="note exam">
+        <div class="note-icon">⚠️</div>
+        <div><strong>Exam Tip:</strong> Arrays always start at index <strong>0</strong>. If an array has 4 items, valid indices are 0, 1, 2, 3. The last index is always <code>Length - 1</code>.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Array Methods – Sort, Reverse & AddRange</div>
+      <div class="code-block">
+        <div class="code-label">C# – Array.Sort(), Array.Reverse(), AddRange()</div>
+        <pre><span class="ty">string</span>[] cars = { <span class="str">"Volvo"</span>, <span class="str">"BMW"</span>, <span class="str">"Toyota"</span>, <span class="str">"Mazda"</span>, <span class="str">"Suzuki"</span> };
+
+<span class="cm">// Sort alphabetically (A to Z)</span>
+Array.<span class="fn">Sort</span>(cars);
+<span class="cm">// Result: BMW, Mazda, Suzuki, Toyota, Volvo</span>
+
+<span class="cm">// Reverse first 2 elements only: Array.Reverse(array, startIndex, count)</span>
+Array.<span class="fn">Reverse</span>(cars, <span class="num">0</span>, <span class="num">2</span>);
+
+<span class="cm">// Reverse ALL elements</span>
+Array.<span class="fn">Reverse</span>(cars, <span class="num">0</span>, cars.Length);
+
+<span class="cm">// Add all array items to a ListBox at once</span>
+listBox1.Items.<span class="fn">AddRange</span>(cars);
+
+<span class="cm">// Add all array items to a ComboBox at once</span>
+comboBox1.Items.<span class="fn">AddRange</span>(cars);</pre>
+      </div>
+      <div class="note tip">
+        <div class="note-icon">💡</div>
+        <div><strong>AddRange()</strong> adds all elements of an array to a ListBox or ComboBox in one line — much faster than adding one by one in a loop. Sort() works on int arrays too: <code>Array.Sort(myNumbers);</code></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>Array Exam Reference</div>
+      <table class="nb-table">
+        <thead><tr><th>Task</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>Get length</td><td><code>fruits.Length</code></td></tr>
+          <tr><td>Access index 2</td><td><code>fruits[2]</code></td></tr>
+          <tr><td>Replace element at index 1</td><td><code>fruits[1] = "Grapes"</code></td></tr>
+          <tr><td>Sort ascending</td><td><code>Array.Sort(fruits)</code></td></tr>
+          <tr><td>Reverse entire array</td><td><code>Array.Reverse(fruits, 0, fruits.Length)</code></td></tr>
+          <tr><td>Add all to ListBox</td><td><code>listBox1.Items.AddRange(fruits)</code></td></tr>
+          <tr><td>Loop with for</td><td><code>for (int i=0; i &lt; fruits.Length; i++)</code></td></tr>
+          <tr><td>Loop with foreach</td><td><code>foreach (string f in fruits)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 7 – STRINGS ═══ -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header indigo">
+    <div class="chapter-num">06</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Six</div>
+      <div class="chapter-title">Strings in C#</div>
+    </div>
+    <span class="exam-badge badge-med">📋 Week 7</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>String Basics</div>
+      <div class="def-box">
+        <strong>String:</strong> A variable that stores text — a collection of characters surrounded by double quotes. In C#, strings are objects with many built-in properties and methods.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – String Basics</div>
+        <pre><span class="ty">string</span> greeting = <span class="str">"Hello World"</span>;
+
+<span class="cm">// Length: number of characters (property)</span>
+<span class="ty">int</span> len = greeting.Length;           <span class="cm">// 11</span>
+
+<span class="cm">// Access individual characters by index (like an array)</span>
+<span class="ty">char</span> first = greeting[<span class="num">0</span>];            <span class="cm">// 'H'</span>
+Console.<span class="fn">WriteLine</span>(greeting[<span class="num">1</span>]);      <span class="cm">// 'e'</span>
+
+<span class="cm">// Concatenation with + operator</span>
+<span class="ty">string</span> fullName = <span class="str">"John "</span> + <span class="str">"Doe"</span>;
+
+<span class="cm">// Concatenation with Concat() method</span>
+<span class="ty">string</span> fullName2 = string.<span class="fn">Concat</span>(<span class="str">"John "</span>, <span class="str">"Doe"</span>);</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Complete String Methods Reference</div>
+      <table class="nb-table">
+        <thead><tr><th>Method</th><th>What it Does</th><th>Example → Result</th></tr></thead>
+        <tbody>
+          <tr><td><code>ToUpper()</code></td><td>Convert to UPPERCASE</td><td><code>"hello".ToUpper()</code> → "HELLO"</td></tr>
+          <tr><td><code>ToLower()</code></td><td>Convert to lowercase</td><td><code>"HELLO".ToLower()</code> → "hello"</td></tr>
+          <tr><td><code>Length</code></td><td>Number of characters (property, not method)</td><td><code>"Hello".Length</code> → 5</td></tr>
+          <tr><td><code>Trim()</code></td><td>Remove leading/trailing whitespace</td><td><code>" Hi ".Trim()</code> → "Hi"</td></tr>
+          <tr><td><code>Replace(old,new)</code></td><td>Replace all occurrences of old with new</td><td><code>"Hello".Replace("l","r")</code> → "Herro"</td></tr>
+          <tr><td><code>Contains(str)</code></td><td>Check if string contains a substring</td><td><code>"Hello".Contains("ell")</code> → True</td></tr>
+          <tr><td><code>StartsWith(str)</code></td><td>Check if string starts with given text</td><td><code>"Hello".StartsWith("He")</code> → True</td></tr>
+          <tr><td><code>EndsWith(str)</code></td><td>Check if string ends with given text</td><td><code>"Hello".EndsWith("lo")</code> → True</td></tr>
+          <tr><td><code>IndexOf(str)</code></td><td>Position of first occurrence (0-based)</td><td><code>"Hello".IndexOf("l")</code> → 2</td></tr>
+          <tr><td><code>Substring(start)</code></td><td>Return portion of string from start index</td><td><code>"Hello".Substring(2)</code> → "llo"</td></tr>
+          <tr><td><code>Split(char)</code></td><td>Split string into array at delimiter</td><td><code>"a,b,c".Split(',')</code> → ["a","b","c"]</td></tr>
+          <tr><td><code>Remove(start,count)</code></td><td>Remove characters at position</td><td><code>"Hello".Remove(2,2)</code> → "Heo"</td></tr>
+          <tr><td><code>Format()</code></td><td>Create formatted string with placeholders</td><td><code>String.Format("{0} is {1}","Age",20)</code></td></tr>
+          <tr><td><code>Concat(s1,s2)</code></td><td>Join two strings</td><td><code>string.Concat("Hi"," there")</code></td></tr>
+          <tr><td><code>Compare(s1,s2)</code></td><td>Compare two string objects</td><td>Returns int (0 if equal)</td></tr>
+          <tr><td><code>PadLeft(n)</code></td><td>Pad string with spaces on the left</td><td><code>"Hi".PadLeft(5)</code> → "   Hi"</td></tr>
+          <tr><td><code>PadRight(n)</code></td><td>Pad string with spaces on the right</td><td><code>"Hi".PadRight(5)</code> → "Hi   "</td></tr>
+          <tr><td><code>LastIndexOf(str)</code></td><td>Position of last occurrence</td><td><code>"Hello".LastIndexOf("l")</code> → 3</td></tr>
+          <tr><td><code>ToCharArray()</code></td><td>Convert string to char array</td><td><code>"Hi".ToCharArray()</code> → ['H','i']</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>String.Format – Creating Messages</div>
+      <div class="code-block">
+        <div class="code-label">C# – String.Format with Placeholders</div>
+        <pre><span class="ty">string</span> name = <span class="str">"Kasun"</span>;
+<span class="ty">int</span> age = <span class="num">22</span>;
+
+<span class="cm">// {0} replaced by 1st arg, {1} by 2nd arg, etc.</span>
+<span class="ty">string</span> msg = String.<span class="fn">Format</span>(<span class="str">"My name is {0} and I am {1} years old."</span>, name, age);
+<span class="cm">// Result: "My name is Kasun and I am 22 years old."</span>
+
+<span class="cm">// Showing first letter and last letter:</span>
+MessageBox.<span class="fn">Show</span>(String.<span class="fn">Format</span>(<span class="str">"First letter is {0} and last letter is {1}"</span>,
+    myString[<span class="num">0</span>], myString[myString.Length - <span class="num">1</span>]));
+
+<span class="cm">// Mouse coordinates:</span>
+mousePos.Text = String.<span class="fn">Format</span>(<span class="str">"({0}, {1})"</span>, e.X, e.Y);</pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 8 – GRAPHICS ═══ -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header brown">
+    <div class="chapter-num">07</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Seven</div>
+      <div class="chapter-title">Graphics & Drawing</div>
+    </div>
+    <span class="exam-badge badge-med">📋 Week 8</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Graphics Object & Pen Class</div>
+      <div class="def-box">
+        <strong>Graphics Object:</strong> Represents the drawing surface (like a paper). You call its methods to draw shapes and lines. Accessed through the <code>PaintEventArgs e</code> parameter in a Paint event handler.
+      </div>
+      <div class="def-box" style="border-left-color: var(--accent2);">
+        <strong>Pen Class:</strong> Defines an object used to draw lines and curves — like a drawing pen or pencil. Has properties: <strong>Color</strong> and <strong>Width</strong> (thickness in pixels).
+      </div>
+      <div class="card-grid">
+        <div class="card"><h4>DrawLine</h4><p>Draws a straight line between two points.</p></div>
+        <div class="card blue-top"><h4>DrawRectangle</h4><p>Draws a rectangle outline.</p></div>
+        <div class="card green-top"><h4>DrawEllipse</h4><p>Draws an ellipse (or circle) inside a bounding rectangle.</p></div>
+        <div class="card orange-top"><h4>DrawArc</h4><p>Draws an arc (curved line).</p></div>
+        <div class="card"><h4>DrawPolygon</h4><p>Draws a polygon connecting an array of points.</p></div>
+        <div class="card blue-top"><h4>DrawClosedCurve</h4><p>Draws a closed curved line through points.</p></div>
+        <div class="card green-top"><h4>FillRectangle</h4><p>Draws a filled rectangle (uses Brush, not Pen).</p></div>
+        <div class="card orange-top"><h4>FillEllipse</h4><p>Draws a filled ellipse (uses Brush).</p></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>Coordinate System</div>
+      <p>To draw shapes, start and end points are specified by <strong>x</strong> and <strong>y</strong> pixel coordinates. The origin (0,0) is the <strong>top-left corner</strong> of the drawing surface. X increases to the right; Y increases downward.</p>
+      <div class="code-block">
+        <div class="code-label">Coordinate Example</div>
+        <pre><span class="cm">// DrawLine(pen, x1, y1, x2, y2)</span>
+<span class="cm">// x1,y1 = start point    x2,y2 = end point</span>
+<span class="cm">// (0,0) is top-left corner of form/control</span>
+
+<span class="cm">// Example: horizontal line from (100,100) to (500,100)</span>
+e.Graphics.<span class="fn">DrawLine</span>(blackPen, <span class="num">100</span>, <span class="num">100</span>, <span class="num">500</span>, <span class="num">100</span>);
+
+<span class="cm">// Example: diagonal line from (75,75) to (275,275)</span>
+e.Graphics.<span class="fn">DrawLine</span>(blackPen, <span class="num">75</span>, <span class="num">75</span>, <span class="num">275</span>, <span class="num">275</span>);</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>DrawLine Example</div>
+      <div class="def-box">
+        <strong>DrawLine(Pen, x1, y1, x2, y2):</strong> Draws a line connecting two points defined by coordinate pairs.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – DrawLine (Paint Event Handler)</div>
+        <pre><span class="kw">public void</span> DrawLineInt(PaintEventArgs e)
+{
+    <span class="cm">// Create a black pen with thickness 3</span>
+    Pen blackPen = <span class="kw">new</span> <span class="fn">Pen</span>(Color.Black, <span class="num">3</span>);
+
+    <span class="cm">// Define start and end points</span>
+    <span class="ty">int</span> x1 = <span class="num">100</span>, y1 = <span class="num">100</span>;   <span class="cm">// Start point</span>
+    <span class="ty">int</span> x2 = <span class="num">500</span>, y2 = <span class="num">100</span>;   <span class="cm">// End point</span>
+
+    <span class="cm">// Draw horizontal line to screen</span>
+    e.Graphics.<span class="fn">DrawLine</span>(blackPen, x1, y1, x2, y2);
+
+    <span class="cm">// Other colour options:</span>
+    <span class="cm">// new Pen(Color.Red, 2)</span>
+    <span class="cm">// new Pen(Color.Blue, 5)</span>
+}</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>DrawEllipse Example</div>
+      <div class="def-box">
+        <strong>DrawEllipse(Pen, x, y, width, height):</strong> Draws an ellipse defined by a bounding rectangle. To draw a circle, make width = height.
+        <br>Parameters: <code>x, y</code> = top-left corner of bounding rectangle; <code>width, height</code> = dimensions.
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – DrawEllipse (Paint Event Handler)</div>
+        <pre><span class="kw">private void</span> DrawEllipseInt(PaintEventArgs e)
+{
+    <span class="cm">// Create a black pen with thickness 3</span>
+    Pen blackPen = <span class="kw">new</span> <span class="fn">Pen</span>(Color.Black, <span class="num">3</span>);
+
+    <span class="cm">// Define bounding rectangle: top-left (0,0), 200x100 pixels</span>
+    <span class="ty">int</span> x = <span class="num">0</span>, y = <span class="num">0</span>, width = <span class="num">200</span>, height = <span class="num">100</span>;
+
+    <span class="cm">// Draw ellipse</span>
+    e.Graphics.<span class="fn">DrawEllipse</span>(blackPen, x, y, width, height);
+}
+
+<span class="cm">// Other common shapes:</span>
+<span class="cm">// e.Graphics.DrawRectangle(pen, x, y, width, height);</span>
+<span class="cm">// e.Graphics.FillRectangle(brush, x, y, width, height);</span></pre>
+      </div>
+      <div class="note tip">
+        <div class="note-icon">💡</div>
+        <div>Graphics code must go inside a <strong>Paint event handler</strong> or a method that receives <code>PaintEventArgs e</code>. The drawing surface is accessed via <code>e.Graphics</code>.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 6 – FILE I/O & DATASET ═══ -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header teal">
+    <div class="chapter-num">08</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Chapter Eight</div>
+      <div class="chapter-title">File I/O & DataSet</div>
+    </div>
+    <span class="exam-badge badge-hot">🔥 Always in Exam</span>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>FileDialog Class</div>
+      <div class="def-box">
+        <strong>FileDialog:</strong> A built-in dialog box that lets the user browse and select a file. Two types: <strong>OpenFileDialog</strong> (to open files) and <strong>SaveFileDialog</strong> (to save files).
+      </div>
+      <table class="nb-table">
+        <thead><tr><th>Property</th><th>Purpose</th><th>Example Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>FileName</code></td><td>Gets/sets the full path and name of the selected file</td><td><code>fileDialog.FileName</code></td></tr>
+          <tr><td><code>Filter</code></td><td>File types shown in the dialog</td><td><code>"txt files (*.txt)|*.txt|All files (*.*)|*.*"</code></td></tr>
+          <tr><td><code>FilterIndex</code></td><td>Which filter is selected by default (0 = first)</td><td><code>fileDialog.FilterIndex = 0;</code></td></tr>
+          <tr><td><code>InitialDirectory</code></td><td>The folder that opens first</td><td><code>@"E:\asp c#"</code></td></tr>
+          <tr><td><code>CheckFileExists</code></td><td>Warn if user specifies a file that does not exist</td><td><code>true / false</code></td></tr>
+          <tr><td><code>AddExtension</code></td><td>Automatically add default extension if user omits it</td><td><code>true</code></td></tr>
+          <tr><td><code>DefaultExt</code></td><td>Default file extension (used with AddExtension)</td><td><code>".txt"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-green"></span>System.IO.File Class – Reading Methods</div>
+      <p>Provides static methods for creating, copying, deleting, moving, and opening files.</p>
+      <div class="card-grid">
+        <div class="card blue-top">
+          <h4>ReadAllText</h4>
+          <p>Opens a text file, reads the <strong>entire content as one single string</strong>, then closes the file.</p>
+        </div>
+        <div class="card green-top">
+          <h4>ReadAllLines</h4>
+          <p>Opens a text file, reads all lines into a <strong>string[] array</strong> (one element per line), then closes the file.</p>
+        </div>
+        <div class="card">
+          <h4>ReadAllBytes</h4>
+          <p>Opens a binary file, reads the <strong>content into a byte[] array</strong>, then closes the file.</p>
+        </div>
+        <div class="card orange-top">
+          <h4>WriteAllText</h4>
+          <p>Creates a new file and writes a string to it, then closes. If the file already exists, it is <strong>overwritten</strong>.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Three Ways to Read a File</div>
+        <pre><span class="cm">// Method 1: Read all text as one string</span>
+<span class="ty">string</span> readBuffer = System.IO.File.<span class="fn">ReadAllText</span>(fileDialog.FileName);
+richTextBox1.Text = readBuffer;
+
+<span class="cm">// Method 2: Read line by line into array</span>
+<span class="ty">string</span>[] readBuffer = System.IO.File.<span class="fn">ReadAllLines</span>(fileDialog.FileName);
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">0</span>; i &lt; readBuffer.Length; i++) {
+    richTextBox1.Text = readBuffer[i] + <span class="str">"\n"</span>;
+}
+
+<span class="cm">// Method 3: Read byte by byte</span>
+<span class="ty">byte</span>[] readBuffer = System.IO.File.<span class="fn">ReadAllBytes</span>(fileDialog.FileName);
+<span class="kw">foreach</span> (<span class="ty">byte</span> b <span class="kw">in</span> readBuffer) {
+    richTextBox1.Text += (<span class="ty">char</span>)b;
+}</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>Complete Open File Code Pattern (Fill-in-Blanks)</div>
+      <div class="code-block">
+        <div class="code-label">C# – Open Button with OpenFileDialog (Full Pattern)</div>
+        <pre><span class="kw">private void</span> btnOpen_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    OpenFileDialog fileDialog = <span class="kw">new</span> <span class="fn">OpenFileDialog</span>();
+
+    fileDialog.Filter = <span class="str">"txt files (*.txt)|*.txt|All files (*.*)|*.*"</span>;
+    fileDialog.FilterIndex = <span class="num">0</span>;
+    fileDialog.InitialDirectory = <span class="str">@"E:\asp c#"</span>;
+
+    <span class="kw">if</span> (fileDialog.<span class="fn">ShowDialog</span>() == DialogResult.OK)
+    {
+        txtMain.Text = fileDialog.FileName;
+        <span class="ty">string</span>[] readBuffer = System.IO.File.<span class="fn">ReadAllLines</span>(fileDialog.FileName);
+
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="num">0</span>; i &lt; readBuffer.Length; i++) {
+            txtMain.Text += readBuffer[i] + <span class="str">"\n"</span>;
+        }
+    }
+}</pre>
+      </div>
+      <div class="note exam">
+        <div class="note-icon">📝</div>
+        <div><strong>Fill-in blanks key answers:</strong> (1)=<code>_Click</code> (2)=<code>fileDialog</code> (3)=<code>OpenFileDialog</code> (4)=<code>FilterIndex</code> (5)=<code>ShowDialog()</code> (6)=<code>DialogResult.OK</code> (7)=<code>ReadAllLines</code> (8)=<code>.Length</code></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-orange"></span>Save File Code Pattern</div>
+      <div class="code-block">
+        <div class="code-label">C# – Save Button with SaveFileDialog</div>
+        <pre><span class="kw">private void</span> btnSave_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    SaveFileDialog fileDialog = <span class="kw">new</span> <span class="fn">SaveFileDialog</span>();
+
+    fileDialog.InitialDirectory = <span class="str">@"C:\Users\garig"</span>;
+    fileDialog.Filter = <span class="str">"txt files (*.txt)|*.txt|All files (*.*)|*.*"</span>;
+    fileDialog.AddExtension = <span class="kw">true</span>;     <span class="cm">// Add .txt if user omits it</span>
+    fileDialog.DefaultExt = <span class="str">".txt"</span>;     <span class="cm">// Default file extension</span>
+
+    <span class="kw">if</span> (fileDialog.<span class="fn">ShowDialog</span>() == DialogResult.OK)
+    {
+        <span class="cm">// Write content of richTextBox to the selected file</span>
+        System.IO.File.<span class="fn">WriteAllText</span>(fileDialog.FileName, richTextBox1.Text);
+    }
+}</pre>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-blue"></span>DataSet in C#</div>
+      <div class="def-box">
+        <strong>DataSet:</strong> A <em>disconnected architecture</em> — an in-memory collection of DataTables. Once data is loaded from a database into the DataSet, the connection is closed. You work with data without needing a live database connection. Found in the namespace <strong>System.Data</strong>.
+      </div>
+      <div class="card-grid">
+        <div class="card blue-top"><h4>DataTable</h4><p>Represents one table of data with rows and columns, stored inside a DataSet.</p></div>
+        <div class="card green-top"><h4>DataColumn</h4><p>Defines one column of a DataTable (name, data type).</p></div>
+        <div class="card"><h4>DataRow</h4><p>Represents one row of data in a DataTable.</p></div>
+        <div class="card orange-top"><h4>DataGridView</h4><p>GUI control that displays a DataTable. Bind with <code>dgv.DataSource = table;</code></p></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title"><span class="dot dot-red"></span>DataSet Code Example</div>
+      <div class="code-block">
+        <div class="code-label">C# – Complete DataSet with Two Tables</div>
+        <pre><span class="kw">private void</span> button1_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    <span class="cm">// Step 1: Create EmployeeDetails DataTable</span>
+    DataTable EmployeeDetails = <span class="kw">new</span> <span class="fn">DataTable</span>(<span class="str">"EmployeeDetails"</span>);
+
+    <span class="cm">// Step 2: Create and add columns</span>
+    DataColumn EmployeeID   = <span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpID"</span>,     <span class="kw">typeof</span>(<span class="ty">int</span>));
+    DataColumn EmployeeName = <span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpName"</span>,   <span class="kw">typeof</span>(<span class="ty">string</span>));
+    DataColumn EmpMobile    = <span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpMobile"</span>, <span class="kw">typeof</span>(<span class="ty">string</span>));
+    EmployeeDetails.Columns.<span class="fn">Add</span>(EmployeeID);
+    EmployeeDetails.Columns.<span class="fn">Add</span>(EmployeeName);
+    EmployeeDetails.Columns.<span class="fn">Add</span>(EmpMobile);
+
+    <span class="cm">// Step 3: Add rows</span>
+    EmployeeDetails.Rows.<span class="fn">Add</span>(<span class="num">1001</span>, <span class="str">"Andrew"</span>, <span class="str">"9000322579"</span>);
+    EmployeeDetails.Rows.<span class="fn">Add</span>(<span class="num">1002</span>, <span class="str">"Briddan"</span>, <span class="str">"9081223457"</span>);
+
+    <span class="cm">// Step 4: Create DataSet and add tables</span>
+    DataSet dataSet = <span class="kw">new</span> <span class="fn">DataSet</span>();
+    dataSet.Tables.<span class="fn">Add</span>(EmployeeDetails);
+
+    <span class="cm">// Step 5: Bind to DataGridView for display</span>
+    dataGridViewEmployee.DataSource = EmployeeDetails;
+    <span class="cm">// Alternative: dataSet.Tables[0] or dataSet.Tables["EmployeeDetails"]</span>
+}</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">C# – Adding Rows from Form Input (DataTable on Form Load)</div>
+        <pre><span class="cm">// Declare DataTable at class level (outside any method)</span>
+DataTable EmployeeDetails;
+
+<span class="kw">public</span> EmpForm()
+{
+    <span class="fn">InitializeComponent</span>();
+    EmployeeDetails = <span class="kw">new</span> <span class="fn">DataTable</span>(<span class="str">"EmployeeDetails"</span>);
+
+    <span class="cm">// Define columns once at form creation</span>
+    EmployeeDetails.Columns.<span class="fn">Add</span>(<span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpID"</span>,     <span class="kw">typeof</span>(<span class="ty">int</span>)));
+    EmployeeDetails.Columns.<span class="fn">Add</span>(<span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpName"</span>,   <span class="kw">typeof</span>(<span class="ty">string</span>)));
+    EmployeeDetails.Columns.<span class="fn">Add</span>(<span class="kw">new</span> <span class="fn">DataColumn</span>(<span class="str">"EmpMobile"</span>, <span class="kw">typeof</span>(<span class="ty">string</span>)));
+    dataGridView1.DataSource = EmployeeDetails;
+}
+
+<span class="kw">private void</span> btnAdd_Click(<span class="ty">object</span> sender, EventArgs e)
+{
+    <span class="cm">// Add new row from TextBox input</span>
+    EmployeeDetails.Rows.<span class="fn">Add</span>(txtEmpID.Text, txtEmpName.Text, txtEmpMobile.Text);
+}</pre>
+      </div>
+
+      <table class="nb-table">
+        <thead><tr><th>Statement</th><th>True/False</th></tr></thead>
+        <tbody>
+          <tr><td>A DataSet can store data from multiple tables</td><td>✅ True</td></tr>
+          <tr><td>DataSet requires a live DB connection to read data</td><td>❌ False (disconnected architecture)</td></tr>
+          <tr><td>You can create relationships between tables in a DataSet</td><td>✅ True</td></tr>
+          <tr><td>First record in DataTable has index of 1</td><td>❌ False (it's 0)</td></tr>
+          <tr><td>DataSet is found in namespace System.Data</td><td>✅ True</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ QUICK REFERENCE ═══ -->
+<div class="chapter" id="ref">
+  <div class="chapter-header red">
+    <div class="chapter-num">★</div>
+    <div class="chapter-title-wrap">
+      <div class="chapter-label">Quick Reference</div>
+      <div class="chapter-title">Exam Cheat Sheet – Must Know</div>
+    </div>
+    <span class="exam-badge badge-med">📋 Review Before Exam</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section">
+      <table class="nb-table">
+        <thead><tr><th>Topic</th><th>Key Points</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CLR</strong></td><td>Common Language Runtime — runs .NET programs, manages memory</td></tr>
+          <tr><td><strong>CIL</strong></td><td>Common Intermediate Language — all .NET languages compile to this before running</td></tr>
+          <tr><td><strong>JIT</strong></td><td>Just-In-Time Compiler — CLR uses this to convert CIL → native machine code</td></tr>
+          <tr><td><strong>IDE</strong></td><td>Integrated Development Environment — e.g. Visual Studio 2022</td></tr>
+          <tr><td><strong>Comments</strong></td><td><code>//</code> single-line | <code>/* */</code> multi-line</td></tr>
+          <tr><td><strong>Verbatim string</strong></td><td>Starts with <code>@</code>, backslash treated literally (e.g. file paths)</td></tr>
+          <tr><td><strong>Naming</strong></td><td>camelCase, meaningful, no spaces, no numbers at start, case-sensitive</td></tr>
+          <tr><td><strong>Integer division</strong></td><td><code>3/4 = 0</code>, <code>5/4 = 1</code>. Use <code>3.0/4</code> for decimal result</td></tr>
+          <tr><td><strong>++num vs num++</strong></td><td>++num: add first, then use. num++: use first, then add</td></tr>
+          <tr><td><strong>+ on strings</strong></td><td>"12" + "6" = "126" (concatenation!). Always parse before arithmetic</td></tr>
+          <tr><td><strong>Array index</strong></td><td>Always starts at 0. Last index = Length - 1</td></tr>
+          <tr><td><strong>for loop</strong></td><td>Known count | while = unknown count | do-while = runs at least once</td></tr>
+          <tr><td><strong>switch limit</strong></td><td>Cannot check ranges — only exact values. Use if-else for ranges</td></tr>
+          <tr><td><strong>MouseEventArgs</strong></td><td><code>e.Button</code>, <code>e.X</code>, <code>e.Y</code>, <code>e.Clicks</code></td></tr>
+          <tr><td><strong>KeyPressEventArgs</strong></td><td><code>e.KeyChar</code> = the character the user typed</td></tr>
+          <tr><td><strong>Events</strong></td><td>User action → event handler method runs</td></tr>
+          <tr><td><strong>Exit app</strong></td><td><code>Application.Exit();</code></td></tr>
+          <tr><td><strong>Clear TextBox</strong></td><td><code>txtName.Text = "";</code> or <code>txtName.Clear();</code></td></tr>
+          <tr><td><strong>Graphics pen</strong></td><td><code>new Pen(Color.Black, 3)</code> — colour and width</td></tr>
+          <tr><td><strong>DrawLine params</strong></td><td><code>DrawLine(pen, x1, y1, x2, y2)</code></td></tr>
+          <tr><td><strong>DrawEllipse params</strong></td><td><code>DrawEllipse(pen, x, y, width, height)</code> — bounding rectangle</td></tr>
+          <tr><td><strong>FileDialog filter</strong></td><td><code>"txt files (*.txt)|*.txt|All (*.*)|*.*"</code></td></tr>
+          <tr><td><strong>Read file lines</strong></td><td><code>System.IO.File.ReadAllLines(path)</code> → string[]</td></tr>
+          <tr><td><strong>Read all text</strong></td><td><code>System.IO.File.ReadAllText(path)</code> → one string</td></tr>
+          <tr><td><strong>Write file</strong></td><td><code>System.IO.File.WriteAllText(path, text)</code> — overwrites!</td></tr>
+          <tr><td><strong>DataSet</strong></td><td>Disconnected in-memory data storage (no live DB needed). Namespace: System.Data</td></tr>
+          <tr><td><strong>GroupBox purpose</strong></td><td>Groups radio buttons — only one can be selected within the group</td></tr>
+          <tr><td><strong>BMI formula</strong></td><td>BMI = Weight(kg) / Height(m)²</td></tr>
+          <tr><td><strong>DataGridView bind</strong></td><td><code>dataGridView1.DataSource = myTable;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div style="text-align:center;padding:32px 20px;font-size:.78rem;opacity:.45;font-family:'Nunito',sans-serif;">
+  HNDIT1012 – Visual Application Programming | Enhanced Theory Notebook | Weeks 1–10 | SLIATE HNDIT Year 1
+</div>
+
+</body>
+</html>
